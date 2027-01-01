@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wi-Fi Sensing + AI</title>
+  <style>
+    :root { --bg: #0f1419; --card: #1a2332; --text: #e7ecf3; --accent: #3b82f6; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+    .tag { color: var(--accent); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    p, li { color: var(--muted); margin-bottom: 0.75rem; }
+    .card { background: var(--card); border-radius: 12px; padding: 1.25rem; margin: 1.25rem 0; }
+    h2 { font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--text); }
+    ul { padding-left: 1.25rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn { display: inline-block; background: var(--accent); color: #fff; padding: 0.6rem 1.1rem; border-radius: 8px; margin-top: 0.5rem; font-weight: 600; }
+    .btn:hover { opacity: 0.9; text-decoration: none; }
+    code { background: #0d1117; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.85rem; }
+    footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Wi-Fi Sensing + AI</h1>
+    <p class="tag">Camera-free movement detection from router signals + Claude</p>
+
+    <p>Your body (mostly water) bends Wi-Fi waves. Cheap sensors + AI can see posture and movement without a camera.</p>
+
+    <div class="card">
+      <h2>What it does</h2>
+      <ul>
+        <li>Visualizes lying / sitting / standing / walking from CSI</li>
+        <li>Works with ESP32 boards or existing routers</li>
+        <li>Claude-ready prompts for natural language summaries</li>
+        <li>Privacy-first: no video, local processing possible</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Quick start</h2>
+      <p><code>git clone https://github.com/Stijnman/wifi-sensing-ai.git</code></p>
+      <p><code>python scripts/esp32_csi_to_claude.py sample_data/sample.csi</code></p>
+      <p>Paste the output into Claude.</p>
+      <a class="btn" href="https://github.com/Stijnman/wifi-sensing-ai" target="_blank">View on GitHub</a>
+    </div>
+
+    <div class="card">
+      <h2>Privacy</h2>
+      <ul>
+        <li>Disable ISP “Wi-Fi Motion” features</li>
+        <li>Signals can pass walls — neighbors may sense too</li>
+        <li>Prefer your own router in bridge mode</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Full stack</h2>
+      <p>For real-time presence, vitals & pose use <a href="https://github.com/ruvnet/RuView" target="_blank">RuView</a>. Feed CSI or results into Claude for language summaries.</p>
+    </div>
+
+    <footer>MIT · Inspired by public Wi-Fi sensing demos · Not medical or security grade</footer>
+  </div>
+</body>
+</html>
