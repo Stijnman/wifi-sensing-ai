@@ -1,0 +1,3 @@
+Summarize the following CSI-derived activity log into a short natural language report suitable for Home Assistant or a privacy dashboard:
+
+{activity_log}

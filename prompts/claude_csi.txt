@@ -1,5 +1,10 @@
-This is one night of my router's CSI signal. No camera anywhere. What do you see?
+This is one night of my router's signal / CSI. No camera anywhere. What do you see?
 
-Data: [PASTE CSI HERE]
+Data:
+[PASTE CSI OR AMPLITUDE SERIES HERE]
 
-Draw/describe who is in the flat, their posture, and movements over time. Note any fridge visits or steps in the dark.
+Instructions:
+- One person or more? Any pet?
+- Timeline of actions (gets up, steps, fridge, return to bed).
+- Rough positions if possible.
+- Note that body water bends Wi-Fi waves; walls do not fully stop the signal.

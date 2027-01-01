@@ -1,6 +1,8 @@
 # Router Privacy Checklist
-- [ ] Disable Wi-Fi Motion / sensing in ISP app (Comcast/Xfinity etc.)
-- [ ] Put gateway in bridge mode + own router
-- [ ] Schedule router power-off at night
-- [ ] Check for unencrypted beamforming feedback exposure
-- [ ] Audit neighbor SSIDs in range
+
+- [ ] Open ISP app (Xfinity, etc.) → disable Wi-Fi Motion / sensing (off by default but confirm)
+- [ ] Prefer own router in bridge mode
+- [ ] Schedule router off or radio off while sleeping
+- [ ] Know that unencrypted beamforming feedback can leak presence
+- [ ] Neighbors' Wi-Fi still illuminates your space
+- [ ] Test with ESP32 only if you control both ends

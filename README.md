@@ -1,34 +1,43 @@
 # Wi-Fi Sensing + AI Hub
 
-Combines the Claude Opus Wi-Fi CSI visualization concept (detecting and drawing human movement from router signals alone, no camera) with similar open-source projects.
+Camera-free human sensing using Wi-Fi CSI + Claude / local models.
 
-## Core Idea (from @Supriik_ demo)
-- Human body (mostly water) disturbs Wi-Fi signals.
-- Capture CSI / beamforming data from cheap boards or routers.
-- Feed to Claude (or other LLM/ML) to interpret and visualize position/activity.
-- Privacy note: disable motion sensing on ISP routers; signals can pass walls.
+Inspired by @Supriik_ Claude Opus demos. Combines with RuView, ESP32 projects, and open CSI research.
 
-## Similar Open-Source Projects
-- **[RuView](https://github.com/ruvnet/RuView)**: Full platform on ESP32 CSI → presence, vitals, pose, activity. Highly recommended.
-- **[Awesome-WiFi-CSI-Sensing](https://github.com/NTUMARS/Awesome-WiFi-CSI-Sensing)**: Curated papers, datasets, code.
-- **ESP32 HAR examples**:
-  - [wifi-sensing-har](https://github.com/jasminkarki/wifi-sensing-har)
-  - [CSI-Sense-Zero](https://github.com/winwinashwin/CSI-Sense-Zero)
-  - [WiHAR](https://github.com/TarikToha/WiHAR)
-- Others: SenseFi, MM-Fi datasets, various LSTM/Transformer CSI classifiers.
+## Features
+- Claude CSI interpretation prompts & pipeline
+- ESP32 data → text prompt scripts
+- Privacy checklist for ISP routers
+- Docker starter
+- Fine-tuning notes
+- Links to production-grade stacks (RuView)
 
-## Quick Start Ideas
-1. Flash ESP32 with CSI firmware (ESP-IDF / ESP-CSI).
-2. Collect .csi or amplitude/phase logs.
-3. Prompt Claude: "This is CSI data from one night. No camera. Describe who is in the room and their actions."
-4. Train small models or use pretrained from RuView/Hugging Face for real-time.
+## Quick Start
+```bash
+git clone https://github.com/Stijnman/wifi-sensing-ai.git
+cd wifi-sensing-ai
+pip install -r requirements.txt
+python scripts/esp32_csi_to_claude.py sample_data/sample.csi
+```
+Paste the printed prompt into Claude.
 
-## Privacy & Safety
-- Motion sensing on Comcast/Xfinity etc. is opt-in but data may be accessible via legal process.
-- Neighbors' Wi-Fi can leak presence info.
-- Recommended: turn off router motion features; power cycle at night if desired.
+## Structure
+```
+├── scripts/          # CSI → Claude & processing
+├── prompts/          # Ready-to-use Claude prompts
+├── privacy/          # Router safety checklist
+├── docs/             # Guides
+├── sample_data/      # Placeholder CSI examples
+├── docker-compose.yml
+└── requirements.txt
+```
 
-## Contributing
-PRs welcome for integrations, Claude prompt examples, ESP32 scripts, or links to new projects.
+## Recommended Full Stack
+Use **[RuView](https://github.com/ruvnet/RuView)** for real-time presence, vitals, pose on ESP32.  
+Feed its outputs or raw CSI into Claude for natural-language summaries.
 
-MIT License
+## Privacy First
+See `privacy/router_checklist.md`. Disable ISP motion sensing. Signals penetrate walls.
+
+## License
+MIT

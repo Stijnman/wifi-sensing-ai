@@ -1,0 +1,8 @@
+# Placeholder CSI amplitude sample (replace with real ESP32 log)
+# Format free-text or CSV of subcarrier amplitudes over time
+t=0.0 12.4 11.9 13.1 12.7 11.8 12.2 13.0 12.5
+t=0.1 12.3 12.0 13.2 12.6 11.9 12.1 12.9 12.4
+t=0.2 12.5 11.8 13.0 12.8 12.0 12.3 13.1 12.6
+# ... motion event around t=47 (person stands)
+t=47.0 18.2 17.5 19.1 16.8 18.9 17.2 19.4 18.0
+t=47.1 17.9 18.1 18.7 17.3 19.0 17.8 18.5 18.2

@@ -1,9 +1,9 @@
-version: '3.8'
+version: "3.8"
 services:
-  sensing:
+  hub:
     image: python:3.11-slim
+    working_dir: /app
     volumes:
       - .:/app
-    working_dir: /app
-    command: python scripts/esp32_csi_to_claude.py sample.csi
-    # Add RuView or ESP32 bridge services here
+    command: python scripts/esp32_csi_to_claude.py sample_data/sample.csi
+    # Extend with RuView sensing-server or MQTT later
