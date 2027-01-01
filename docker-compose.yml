@@ -1,9 +1,9 @@
-version: "3.8"
 services:
   hub:
-    image: python:3.11-slim
-    working_dir: /app
-    volumes:
-      - .:/app
-    command: python scripts/esp32_csi_to_claude.py sample_data/sample.csi
-    # Extend with RuView sensing-server or MQTT later
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

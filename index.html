@@ -1,68 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wi-Fi Sensing + AI</title>
-  <style>
-    :root { --bg: #0f1419; --card: #1a2332; --text: #e7ecf3; --accent: #3b82f6; --muted: #94a3b8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem; }
-    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
-    .tag { color: var(--accent); font-size: 0.9rem; margin-bottom: 1.5rem; }
-    p, li { color: var(--muted); margin-bottom: 0.75rem; }
-    .card { background: var(--card); border-radius: 12px; padding: 1.25rem; margin: 1.25rem 0; }
-    h2 { font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--text); }
-    ul { padding-left: 1.25rem; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .btn { display: inline-block; background: var(--accent); color: #fff; padding: 0.6rem 1.1rem; border-radius: 8px; margin-top: 0.5rem; font-weight: 600; }
-    .btn:hover { opacity: 0.9; text-decoration: none; }
-    code { background: #0d1117; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.85rem; }
-    footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+<title>Wavefield · Wi-Fi Sensing + AI</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="csi.js"></script><script defer src="app.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Wi-Fi Sensing + AI</h1>
-    <p class="tag">Camera-free movement detection from router signals + Claude</p>
-
-    <p>Your body (mostly water) bends Wi-Fi waves. Cheap sensors + AI can see posture and movement without a camera.</p>
-
-    <div class="card">
-      <h2>What it does</h2>
-      <ul>
-        <li>Visualizes lying / sitting / standing / walking from CSI</li>
-        <li>Works with ESP32 boards or existing routers</li>
-        <li>Claude-ready prompts for natural language summaries</li>
-        <li>Privacy-first: no video, local processing possible</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Quick start</h2>
-      <p><code>git clone https://github.com/Stijnman/wifi-sensing-ai.git</code></p>
-      <p><code>python scripts/esp32_csi_to_claude.py sample_data/sample.csi</code></p>
-      <p>Paste the output into Claude.</p>
-      <a class="btn" href="https://github.com/Stijnman/wifi-sensing-ai" target="_blank">View on GitHub</a>
-    </div>
-
-    <div class="card">
-      <h2>Privacy</h2>
-      <ul>
-        <li>Disable ISP “Wi-Fi Motion” features</li>
-        <li>Signals can pass walls — neighbors may sense too</li>
-        <li>Prefer your own router in bridge mode</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Full stack</h2>
-      <p>For real-time presence, vitals & pose use <a href="https://github.com/ruvnet/RuView" target="_blank">RuView</a>. Feed CSI or results into Claude for language summaries.</p>
-    </div>
-
-    <footer>MIT · Inspired by public Wi-Fi sensing demos · Not medical or security grade</footer>
-  </div>
-</body>
-</html>
+<header><nav><strong><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M2 14v4m6-10v16M14 2v28m6-19v10m6-15v20m6-13v6"/></svg>Wavefield</strong>
+<a href="https://github.com/Stijnman/wifi-sensing-ai">GitHub ↗</a><button id="theme" aria-label="Toggle light and dark themes">☼</button></nav></header>
+<main>
+<div class="row heading"><div><h1>Signal monitor</h1><p>Explore Wi-Fi channel state information (CSI) in your browser.</p></div>
+<button id="upload" class="primary"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>Upload ESP32 data</button>
+<input hidden type="file" id="file" accept=".csv,.csi,.txt,.log"></div>
+<p role="alert" id="error"></p>
+<div class="grid">
+<section class="signal">
+<div class="row"><h2>CSI amplitude</h2><button id="play">Ⅱ　Pause</button></div>
+<div id="source"></div>
+<div class="metrics"><div>Latest<b id="latest"></b></div><div>Peak<b id="peak"></b></div><div>Frames<b id="count"></b></div></div>
+<canvas id="plot" role="img" aria-label="Mean amplitude by elapsed time in seconds"></canvas>
+<div class="row"><h3>Activity timeline</h3><span class="legend">● Quiet　<i>● Change</i></span></div>
+<canvas id="strip" role="img"></canvas>
+<p id="activity"></p>
+<details><summary>How to read the signal</summary><p>Each point is the mean subcarrier amplitude in relative units. Amber marks samples more than 15% from the median. Gaps can hide events. Interference and motion both affect CSI. This cannot identify people or posture.</p></details>
+</section>
+<section id="privacy">
+<div class="row"><h2>Privacy score</h2><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg></div>
+<div class="score"><progress id="meter" max="100" value="0"></progress><output id="score">0</output> / 100</div>
+<p>Check each safeguard you use. Each adds 20 points to this self-assessment.</p>
+<label><input type="checkbox">Everyone in range has agreed</label>
+<label><input type="checkbox">ISP motion sensing is off</label>
+<label><input type="checkbox">Raw captures stay local</label>
+<label><input type="checkbox">Only approved users have access</label>
+<label><input type="checkbox">Old recordings are deleted</label>
+</section>
+</div>
+<section>
+<h2>Ask Claude</h2>
+<p>Send the current signal summary and your question directly to Anthropic. Raw files stay here. API charges may apply. Use a limited key on a trusted device. The page clears it on send.</p>
+<details><summary>Preview signal summary</summary><pre id="preview"></pre></details>
+<div class="fields">
+<label>Anthropic API key<input id="key" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
+<label>Question<input id="question" maxlength="1200" value="What changes stand out in this signal?"></label>
+<button class="primary" id="ask">Send to Claude ↗</button></div>
+<p id="response" role="status"></p>
+</section>
+<footer>Local file analysis · Up to 5 MiB · CSI_DATA decimal I/Q, timestamped CSV or .csi<br><a href="https://github.com/Stijnman/wifi-sensing-ai#run-locally">Run locally with Docker or Python ↗</a></footer>
+</main></body></html>
